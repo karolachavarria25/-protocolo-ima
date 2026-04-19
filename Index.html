@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protocolo IMA — Isquemia Mesentérica Aguda</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f7f5f2;
+    --surface: #ffffff;
+    --surface2: #f0ede8;
+    --border: rgba(60,40,20,0.12);
+    --border-strong: rgba(60,40,20,0.22);
+    --text: #1a1410;
+    --text-muted: #6b5f52;
+    --text-hint: #a9998a;
+    --red: #c0392b;
+    --red-light: #fdf0ee;
+    --red-border: rgba(192,57,43,0.3);
+    --amber: #b45309;
+    --amber-light: #fef9ee;
+    --amber-border: rgba(180,83,9,0.3);
+    --green: #2d6a4f;
+    --green-light: #eef7f2;
+    --green-border: rgba(45,106,79,0.3);
+    --blue: #1a4e8a;
+    --blue-light: #eef4fc;
+    --blue-border: rgba(26,78,138,0.3);
+    --radius: 10px;
+    --radius-lg: 14px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--red-light);
+    border: 1px solid var(--red-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .header-text h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+
+  .header-text p {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .progress-track {
+    height: 3px;
+    background: var(--surface2);
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 2px;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+    margin-bottom: 1.25rem;
+    min-height: 24px;
+  }
+
+  .bc-item {
+    font-size: 11px;
+    color: var(--text-hint);
+    background: var(--surface2);
+    border-radius: 20px;
+    padding: 3px 10px;
+    border: 0.5px solid var(--border);
+  }
+
+  .bc-sep {
+    font-size: 10px;
+    color: var(--text-hint);
+  }
+
+  .step-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    animation: fadeIn 0.25s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .step-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-hint);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+
+  .step-question {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+
+  .step-info {
+    font-size: 13px;
+    color: var(--text-muted);
+    background: var(--surface2);
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 10px 14px;
+    margin-bottom: 1.25rem;
+    line-height: 1.7;
+  }
+
+  .step-info strong { color: var(--text); font-weight: 500; }
+  .step-info ul { padding-left: 1.1rem; margin-top: 4px; }
+  .step-info li { margin-bottom: 3px; }
+
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  button {
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s ease;
+  }
+
+  .btn-si {
+    background: var(--green-light);
+    border: 1px solid var(--green-border);
+    color: var(--green);
+    border-radius: var(--radius);
+    padding: 10px 28px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .btn-si:hover { background: #d4eddf; transform: translateY(-1px); }
+  .btn-si:active { transform: scale(0.98); }
+
+  .btn-no {
+    background: var(--red-light);
+    border: 1px solid var(--red-border);
+    color: var(--red);
+    border-radius: var(--radius);
+    padding: 10px 28px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .btn-no:hover { background: #faddda; transform: translateY(-1px); }
+  .btn-no:active { transform: scale(0.98); }
+
+  .btn-option {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    border-radius: var(--radius);
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: 400;
+    width: 100%;
+    text-align: left;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn-option:hover { background: var(--surface2); border-color: var(--border-strong); transform: translateX(3px); }
+  .btn-option::before { content: "→"; font-size: 12px; color: var(--text-hint); flex-shrink: 0; }
+
+  .btn-next {
+    background: var(--blue-light);
+    border: 1px solid var(--blue-border);
+    color: var(--blue);
+    border-radius: var(--radius);
+    padding: 10px 22px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 12px;
+  }
+  .btn-next:hover { background: #daeaf9; }
+
+  .btn-reset {
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    border-radius: var(--radius);
+    padding: 9px 20px;
+    font-size: 13px;
+    margin-top: 0.5rem;
+  }
+  .btn-reset:hover { background: var(--surface2); }
+
+  .outcome-card {
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .outcome-urgente { background: var(--red-light); border: 1px solid var(--red-border); }
+  .outcome-urgente .out-label { color: var(--red); }
+  .outcome-urgente .out-title { color: #7a1f16; }
+
+  .outcome-derivar { background: var(--amber-light); border: 1px solid var(--amber-border); }
+  .outcome-derivar .out-label { color: var(--amber); }
+  .outcome-derivar .out-title { color: #7a3a04; }
+
+  .outcome-ok { background: var(--green-light); border: 1px solid var(--green-border); }
+  .outcome-ok .out-label { color: var(--green); }
+  .outcome-ok .out-title { color: #1a4030; }
+
+  .outcome-info { background: var(--blue-light); border: 1px solid var(--blue-border); }
+  .outcome-info .out-label { color: var(--blue); }
+  .outcome-info .out-title { color: #0d2f5c; }
+
+  .out-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+
+  .out-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .out-body {
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--text);
+  }
+  .out-body ul { padding-left: 1.2rem; margin: 6px 0 0; }
+  .out-body li { margin-bottom: 3px; }
+  .out-body strong { font-weight: 500; }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    border-radius: 20px;
+    padding: 2px 10px;
+    margin: 4px 3px 0 0;
+  }
+  .tag-red { background: var(--red-light); color: var(--red); border: 0.5px solid var(--red-border); }
+
+  footer {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text-hint);
+    text-align: center;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="header-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+    </div>
+    <div class="header-text">
+      <h1>Protocolo IMA</h1>
+      <p>Isquemia Mesentérica Aguda — Guía de decisión clínica interactiva</p>
+    </div>
+  </header>
+
+  <div class="progress-track"><div class="progress-fill" id="progress" style="width:5%"></div></div>
+  <div class="breadcrumb" id="breadcrumb"></div>
+  <div id="content"></div>
+  <div><button class="btn-reset" onclick="reset()">↺ Reiniciar protocolo</button></div>
+
+  <footer>
+    Este protocolo es una herramienta de apoyo clínico. No sustituye el juicio médico profesional.<br>
+    Isquemia Mesentérica Aguda (IMA) · Servicio de Cirugía
+  </footer>
+</div>
+
+<script>
+const steps = {
+  inicio: {
+    label: "Evaluación inicial",
+    question: "¿El paciente presenta AMBOS criterios de sospecha de IMA?",
+    info: `<strong>Criterios de sospecha:</strong><ul><li>Dolor abdominal desproporcionado (EVA &gt; 8)</li><li>Antecedentes de patología vascular, aterosclerosis, FA o arritmias</li></ul>`,
+    si: "llamar_cirugia", no: "otras_causas_inicio"
+  },
+  otras_causas_inicio: { type:"outcome", style:"ok", title:"Buscar otras causas de dolor abdominal", body:"Los criterios de sospecha de IMA no están presentes. Continuar con el estudio de otras etiologías de dolor abdominal.", progress:100 },
+  llamar_cirugia: {
+    label: "Cirugía de guardia",
+    question: "Llamar a cirugía de guardia. ¿Existe sospecha clara de IMA tras la valoración?",
+    info: "El cirujano de guardia debe evaluar al paciente. Valorar signos clínicos, historia y presentación.",
+    si: "codigo_ima", no: "otras_causas_cirugia"
+  },
+  otras_causas_cirugia: { type:"outcome", style:"ok", title:"Buscar otras causas de dolor abdominal", body:"Tras valoración por cirugía, no hay sospecha clara de IMA. Continuar estudio de otras causas.", progress:100 },
+  codigo_ima: {
+    type:"outcome", style:"urgente", title:"Activación: Código IMA",
+    body:`<strong>Acciones inmediatas:</strong><ul>
+      <li>Analítica completa</li><li>Fluidoterapia</li><li>Dieta absoluta (Dieta 0)</li>
+      <li>Sonda nasogástrica (SNG)</li><li>Sonda vesical</li><li>Colocar 2 vías periféricas (VP)</li>
+      <li>ATB de amplio espectro</li><li>Monitorización del paciente</li><li>Avisar a Observación A</li>
+      <li>Protocolo de prevención de daño renal por contraste</li>
+      <li>Avisar a radiología, cirugía vascular y anestesia-reanimación</li>
+    </ul><br><em>Proceder a AngioTC urgente</em>`,
+    next:"angio_tc", nextLabel:"Continuar a AngioTC →", progress:20
+  },
+  angio_tc: {
+    label:"Resultado de AngioTC",
+    question:"¿Cuál es el resultado del AngioTC?",
+    info:"Revisar con radiología en tiempo real. Siempre realizar con contraste, independientemente de la función renal.",
+    options:[
+      {label:"NOMI", next:"nomi_peritoneal"},
+      {label:"IMA arterial — Embolismo", next:"embolismo_operable"},
+      {label:"IMA arterial — Trombosis", next:"trombosis_operable"},
+      {label:"Trombosis venosa", next:"venosa_operable"}
+    ]
+  },
+  nomi_peritoneal: { label:"NOMI", question:"¿Hay irritación peritoneal o signos radiológicos de isquemia avanzada de asas intestinales?", info:"NOMI: isquemia mesentérica no oclusiva.", si:"nomi_operable", no:"nomi_soporte" },
+  nomi_operable: { label:"NOMI con signos graves", question:"¿Es el paciente operable?", si:"nomi_cirugia", no:"paliativos_nomi" },
+  nomi_cirugia: { type:"outcome", style:"urgente", title:"Cirugía general — Laparotomía exploradora", body:"Laparotomía exploradora ± resección ± second look.<br><span class='tag tag-red'>Quirófano 3</span>", next:"uci_nomi", nextLabel:"Continuar a UCI/REA →", progress:90 },
+  uci_nomi: { label:"Postoperatorio NOMI", question:"¿Pasa el paciente a UCI?", si:"rea_outcome", no:"sala_alta_outcome" },
+  paliativos_nomi: { type:"outcome", style:"derivar", title:"Medicina interna — Medidas de confort", body:"Paciente no operable. Derivar a medicina interna para medidas de confort y cuidados paliativos.", progress:100 },
+  nomi_soporte: { type:"outcome", style:"info", title:"UCI — Tratamiento de soporte", body:"Sin signos de gravedad. Tratamiento de soporte en UCI.", next:"nomi_seguimiento", nextLabel:"Seguimiento →", progress:70 },
+  nomi_seguimiento: { label:"Seguimiento NOMI", question:"¿Empeoramiento clínico, analítico o hemodinámico?", si:"nomi_repetir_tc", no:"continuar_rea_nomi" },
+  nomi_repetir_tc: { label:"Repetir AngioTC — NOMI", question:"¿Signos radiológicos de isquemia de asas en nuevo AngioTC?", si:"cirugia_nomi_tard", no:"otras_causas_nomi" },
+  cirugia_nomi_tard: { type:"outcome", style:"urgente", title:"Cirugía", body:"Indicación quirúrgica por progresión de isquemia.", progress:100 },
+  otras_causas_nomi: { type:"outcome", style:"ok", title:"Valorar otras causas", body:"Sin signos de isquemia. Valorar otras causas; considerar cirugía si existe duda razonable.", progress:100 },
+  continuar_rea_nomi: { type:"outcome", style:"ok", title:"Continuar recuperación en REA", body:"Evolución favorable. Continuar en REA. Progresión posterior a sala de cirugía y alta.", progress:100 },
+  embolismo_operable: { label:"Embolismo arterial", question:"¿Es el paciente operable?", info:"IMA arterial por embolismo. Iniciar anticoagulación con heparina sódica en paciente con Dx confirmado.", si:"embolismo_peritoneal", no:"paliativos_embolismo" },
+  paliativos_embolismo: { type:"outcome", style:"derivar", title:"Medicina interna — Medidas de confort", body:"Paciente no operable. Medidas de confort y cuidados paliativos.", progress:100 },
+  embolismo_peritoneal: { label:"Embolismo — Valoración quirúrgica", question:"¿Hay irritación peritoneal o signos radiológicos de isquemia avanzada de asas?", si:"embolismo_cx_vascular", no:"embolismo_endovascular" },
+  embolismo_cx_vascular: { type:"outcome", style:"urgente", title:"Cirugía vascular + Cirugía general", body:"Embolectomía abierta ± resección intestinal ± abdomen abierto y second look.<br><span class='tag tag-red'>Quirófano 3</span>", next:"postop_abierto", nextLabel:"Postoperatorio →", progress:80 },
+  embolismo_endovascular: { label:"Revascularización endovascular", question:"¿Necesidad de inspección de asas intestinales?", info:"Tratamiento endovascular: trombectomía + angioplastia.", si:"laparoscopia_embolismo", no:"postendo_embolismo" },
+  laparoscopia_embolismo: { type:"outcome", style:"urgente", title:"Laparoscopia exploradora", body:"Revisión laparoscópica de asas intestinales tras procedimiento endovascular.", next:"postendo_embolismo", nextLabel:"Continuar seguimiento →", progress:85 },
+  postendo_embolismo: { label:"Post-endovascular — Embolismo", question:"¿Sospecha de necrosis tras el procedimiento endovascular de revascularización?", si:"cirugia_general_embolismo", no:"seguimiento_endo_embolismo" },
+  cirugia_general_embolismo: { type:"outcome", style:"urgente", title:"Cirugía general — Revisión de asas", body:"Valorar cirugía laparoscópica o abierta para revisión de asas intestinales.", progress:100 },
+  seguimiento_endo_embolismo: { label:"Seguimiento post-endovascular", question:"¿Empeoramiento clínico, analítico o hemodinámico?", si:"repetir_tc_endo_emb", no:"continuar_rea_emb" },
+  continuar_rea_emb: { type:"outcome", style:"ok", title:"Continuar recuperación en REA", body:"Evolución favorable. Progresión a sala de cirugía y alta.", progress:100 },
+  repetir_tc_endo_emb: { label:"Repetir AngioTC", question:"¿Signos radiológicos de isquemia de asas?", si:"cirugia_emb_tard", no:"otras_causas_emb" },
+  cirugia_emb_tard: { type:"outcome", style:"urgente", title:"Cirugía", body:"Indicación quirúrgica por progresión.", progress:100 },
+  otras_causas_emb: { type:"outcome", style:"ok", title:"Valorar otras causas", body:"Sin isquemia progresiva. Valorar otras causas; cirugía si duda razonable.", progress:100 },
+  trombosis_operable: { label:"Trombosis arterial", question:"¿Es el paciente operable?", info:"IMA arterial por trombosis. Iniciar anticoagulación con heparina sódica.", si:"trombosis_peritoneal", no:"paliativos_trombosis" },
+  paliativos_trombosis: { type:"outcome", style:"derivar", title:"Medicina interna — Medidas de confort", body:"Paciente no operable. Medidas de confort y cuidados paliativos.", progress:100 },
+  trombosis_peritoneal: { label:"Trombosis — Valoración quirúrgica", question:"¿Hay irritación peritoneal o signos radiológicos de isquemia avanzada de asas?", si:"trombosis_abierta", no:"trombosis_endo" },
+  trombosis_abierta: { type:"outcome", style:"urgente", title:"Cirugía vascular + Cirugía general", body:"Revascularización abierta ± resección intestinal ± abdomen abierto y second look.<br><span class='tag tag-red'>Quirófano 3</span>", next:"postop_abierto", nextLabel:"Postoperatorio →", progress:80 },
+  trombosis_endo: { label:"Revascularización endovascular — Trombosis", question:"¿Necesidad de inspección de asas intestinales?", info:"Tratamiento endovascular: trombectomía + angioplastia. Valorar localización de la oclusión.", si:"laparoscopia_trombosis", no:"postendo_trombosis" },
+  laparoscopia_trombosis: { type:"outcome", style:"urgente", title:"Laparoscopia exploradora", body:"Revisión laparoscópica de asas intestinales.", next:"postendo_trombosis", nextLabel:"Continuar seguimiento →", progress:85 },
+  postendo_trombosis: { label:"Post-endovascular — Trombosis", question:"¿Sospecha de necrosis tras el procedimiento endovascular?", si:"cirugia_general_trombosis", no:"seguimiento_endo_trombosis" },
+  cirugia_general_trombosis: { type:"outcome", style:"urgente", title:"Cirugía general — Revisión de asas", body:"Valorar cirugía laparoscópica o abierta para revisión de asas intestinales.", progress:100 },
+  seguimiento_endo_trombosis: { label:"Seguimiento post-endovascular", question:"¿Empeoramiento clínico, analítico o hemodinámico?", si:"repetir_tc_endo_tromb", no:"continuar_rea_tromb" },
+  continuar_rea_tromb: { type:"outcome", style:"ok", title:"Continuar recuperación en REA", body:"Evolución favorable. Progresión a sala y alta.", progress:100 },
+  repetir_tc_endo_tromb: { label:"Repetir AngioTC", question:"¿Signos radiológicos de isquemia de asas?", si:"cirugia_tromb_tard", no:"otras_causas_tromb" },
+  cirugia_tromb_tard: { type:"outcome", style:"urgente", title:"Cirugía", body:"Indicación quirúrgica por progresión.", progress:100 },
+  otras_causas_tromb: { type:"outcome", style:"ok", title:"Valorar otras causas", body:"Sin progresión. Valorar otras causas; cirugía si duda razonable.", progress:100 },
+  venosa_operable: { label:"Trombosis venosa", question:"¿Es el paciente operable?", info:"IMA por trombosis venosa.", si:"venosa_peritoneal", no:"paliativos_venosa" },
+  paliativos_venosa: { type:"outcome", style:"derivar", title:"Medicina interna — Medidas de confort", body:"Paciente no operable. Medidas de confort y cuidados paliativos.", progress:100 },
+  venosa_peritoneal: { label:"Trombosis venosa — Valoración", question:"¿Hay irritación peritoneal o signos radiológicos de isquemia avanzada de asas?", si:"venosa_cirugia", no:"venosa_anticoag" },
+  venosa_cirugia: { type:"outcome", style:"urgente", title:"Cirugía general — Laparotomía exploradora", body:"Laparotomía exploradora ± resección ± second look.", next:"postop_abierto", nextLabel:"Postoperatorio →", progress:85 },
+  venosa_anticoag: { type:"outcome", style:"info", title:"Anticoagulación", body:"Sin signos de isquemia avanzada. Tratamiento anticoagulante con heparina sódica y vigilancia estrecha.", progress:100 },
+  postop_abierto: {
+    label:"REA — Revisión postoperatoria (48h)",
+    question:"Revisión en 48 horas. ¿Se cumplen TODOS los criterios para cierre definitivo?",
+    info:`<strong>Criterios para cierre abdominal definitivo:</strong><ul>
+      <li>Buen estado general del paciente</li>
+      <li>Delimitación clara de zonas de isquemia de asas</li>
+      <li>Posibilidad de realizar anastomosis segura</li>
+    </ul><em>Vigilar: síndrome de escape capilar mesentérico y síndrome de reperfusión.</em>`,
+    si:"cierre_definitivo", no:"abdomen_abierto"
+  },
+  cierre_definitivo: { type:"outcome", style:"ok", title:"Cierre abdominal definitivo", body:"Condiciones favorables. Proceder al cierre abdominal definitivo. Continuar en REA, luego sala de cirugía y alta.", progress:100 },
+  abdomen_abierto: { type:"outcome", style:"urgente", title:"Abdomen abierto nuevamente", body:"Condiciones desfavorables. Mantener abdomen abierto. Nueva revisión programada.", progress:100 },
+  rea_outcome: { type:"outcome", style:"info", title:"Continuar recuperación en REA", body:"Paciente en UCI/REA. Vigilancia de síndrome de reperfusión y escape capilar mesentérico.", progress:100 },
+  sala_alta_outcome: { type:"outcome", style:"ok", title:"Sala de cirugía → Alta", body:"Evolución favorable. Traslado a sala de cirugía con vistas al alta.", progress:100 }
+};
+
+let history = [], current = "inicio";
+
+function getProgress(id) {
+  const s = steps[id];
+  if (s && s.progress) return s.progress;
+  return Math.min(5 + history.length * 10, 90);
+}
+
+function render() {
+  const step = steps[current];
+  document.getElementById("progress").style.width = getProgress(current) + "%";
+  let bc = history.map((h, i) => {
+    const lbl = steps[h.step] ? (steps[h.step].label || "Paso " + (i+1)) : "Paso " + (i+1);
+    return `<span class="bc-item">${lbl}</span>${i < history.length-1 ? '<span class="bc-sep">›</span>' : ''}`;
+  }).join("");
+  document.getElementById("breadcrumb").innerHTML = bc;
+
+  const el = document.getElementById("content");
+  if (!step) { el.innerHTML = "<p>Paso no encontrado.</p>"; return; }
+
+  if (step.type === "outcome") {
+    const cls = {urgente:"outcome-urgente",derivar:"outcome-derivar",ok:"outcome-ok",info:"outcome-info"}[step.style];
+    const nextBtn = step.next ? `<br><button class="btn-next" onclick="goto('${step.next}')">${step.nextLabel||"Continuar →"}</button>` : "";
+    el.innerHTML = `<div class="outcome-card ${cls}">
+      <div class="out-label">Resultado</div>
+      <div class="out-title">${step.title}</div>
+      <div class="out-body">${step.body}${nextBtn}</div>
+    </div>`;
+    return;
+  }
+
+  if (step.options) {
+    const opts = step.options.map(o => `<button class="btn-option" onclick="goto('${o.next}')">${o.label}</button>`).join("");
+    el.innerHTML = `<div class="step-card">
+      <div class="step-label">${step.label||"Decisión"}</div>
+      <div class="step-question">${step.question}</div>
+      ${step.info ? `<div class="step-info">${step.info}</div>` : ""}
+      <div>${opts}</div>
+    </div>`;
+    return;
+  }
+
+  el.innerHTML = `<div class="step-card">
+    <div class="step-label">${step.label||"Evaluación"}</div>
+    <div class="step-question">${step.question}</div>
+    ${step.info ? `<div class="step-info">${step.info}</div>` : ""}
+    <div class="btn-row">
+      <button class="btn-si" onclick="answer('si')">Sí</button>
+      <button class="btn-no" onclick="answer('no')">No</button>
+    </div>
+  </div>`;
+}
+
+function answer(val) {
+  history.push({step: current, answer: val});
+  current = steps[current][val];
+  render();
+}
+
+function goto(id) {
+  history.push({step: current, answer: "→"});
+  current = id;
+  render();
+}
+
+function reset() {
+  history = []; current = "inicio"; render();
+}
+
+render();
+</script>
+</body>
+</html>
